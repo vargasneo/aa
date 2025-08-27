@@ -1,0 +1,142 @@
+import React, { useMemo, useState, useEffect } from "react";
+
+// Silosy — Landing optimizada y más ligera
+// Cambios: menos elementos decorativos, código más corto, carga rápida
+
+const CONTACT_EMAIL = "william.scott.ortega@gmail.com";
+const CONTACT_PHONE = "656-626-5180";
+
+function Container({ children, className = "" }) {
+  return <div className={`mx-auto w-full max-w-6xl px-4 ${className}`}>{children}</div>;
+}
+
+function CTA({ href = "#contacto", text }) {
+  return (
+    <a
+      href={href}
+      className="rounded-lg bg-emerald-500 px-5 py-2.5 text-white font-medium hover:bg-emerald-600"
+    >
+      {text}
+    </a>
+  );
+}
+
+function Nav() {
+  const links = [["inicio", "Inicio"],["producto", "Producto"],["aplicaciones", "Aplicaciones"],["especificaciones", "Especificaciones"],["rendimiento", "¿Qué energiza?"],["comparativa", "Comparativa"],["contacto", "Contacto"]];
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 bg-slate-950/80 backdrop-blur border-b border-white/10">
+      <Container className="flex items-center justify-between py-3">
+        <span className="text-xl font-bold text-yellow-300">Silosy</span>
+        <nav className="hidden gap-5 md:flex">
+          {links.map(([id, label]) => (
+            <a key={id} href={`#${id}`} className="text-sm text-slate-300 hover:text-white">{label}</a>
+          ))}
+          <CTA text="Cotizar" />
+        </nav>
+      </Container>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="inicio" className="pt-24 pb-16 bg-slate-950 text-white">
+      <Container className="grid gap-10 md:grid-cols-2 items-center">
+        <div>
+          <h1 className="text-4xl font-extrabold">Energía independiente donde la necesites</h1>
+          <p className="mt-4 text-lg text-slate-300">
+            <strong>Silosy Apollo 5k</strong> es un sistema solar aislado <em>todo en uno</em> con carga completa en ~90 min, batería LiFePO4 de 5,376 Wh y expansión hasta 118 kWh. Limpio, silencioso y confiable.
+          </p>
+          <ul className="mt-6 space-y-2 text-sm text-slate-300">
+            <li>● Carga rápida (~90 min)</li>
+            <li>● 5,376 Wh LiFePO4 (>6,000 ciclos)</li>
+            <li>● Expansión hasta 118 kWh</li>
+            <li>● 120 V + opciones 240/440 V</li>
+            <li>● Pantallas táctiles inalámbricas (~30 m)</li>
+            <li>● Garantía 5 años | Vida útil >20 años</li>
+          </ul>
+          <div className="mt-6 flex gap-3">
+            <CTA text="Ver producto" href="#producto" />
+            <a href="#especificaciones" className="rounded-lg border border-white/20 px-5 py-2.5 text-slate-300 hover:bg-white/5">Especificaciones</a>
+          </div>
+        </div>
+        <div className="rounded-2xl bg-slate-900 p-6 ring-1 ring-white/10">
+          <p className="text-center text-slate-300 text-sm">Imagen referencial del módulo</p>
+          <div className="mt-4 h-48 rounded-lg bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center text-slate-400">[Render]</div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function Section({ id, title, subtitle, children, bg }) {
+  return (
+    <section id={id} className={`${bg ? bg : ""} py-16`}>
+      <Container>
+        <h2 className="text-3xl font-bold text-white text-center">{title}</h2>
+        {subtitle && <p className="mt-2 text-center text-slate-300">{subtitle}</p>}
+        <div className="mt-8">{children}</div>
+      </Container>
+    </section>
+  );
+}
+
+function Cards({ items }) {
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map(([t, d]) => (
+        <div key={t} className="rounded-xl bg-white/5 p-5 ring-1 ring-white/10">
+          <h3 className="text-lg font-semibold text-yellow-300">{t}</h3>
+          <p className="mt-2 text-sm text-slate-300">{d}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Table({ columns, rows }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full text-left text-slate-300">
+        <thead className="bg-slate-800 text-slate-200">
+          <tr>{columns.map((c) => <th key={c} className="px-4 py-2 text-sm">{c}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map((r,i)=>(
+            <tr key={i} className="border-t border-white/10">
+              {r.map((cell,j)=>(<td key={j} className="px-4 py-2 text-sm">{cell}</td>))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export default function SilosyLanding(){
+  return(
+    <div className="bg-slate-950 text-slate-100">
+      <Nav/>
+      <Hero/>
+      <Section id="producto" title="Silosy Apollo 5k" subtitle="Sistema modular y portátil">
+        <Cards items={[["Carga rápida","~90 min solar o CA"],["Batería","5,376 Wh LiFePO4 >6,000 ciclos"],["Potencia","120 V + 240/440 V"],["Escalable","Hasta 118 kWh"],["Control","Pantallas táctiles inalámbricas"],["Silencioso","Sin emisiones"]]} />
+      </Section>
+      <Section id="aplicaciones" title="Aplicaciones" subtitle="Casos donde marca la diferencia">
+        <Cards items={[["Electrificación rural","Hogares, escuelas y clínicas"],["Respaldo","Emergencias y hospitales"],["Agricultura","Bombas, bodegas"],["Obras","Campamentos"],["Caravanas","Turismo remoto"],["Eventos","Ferias y festivales"]]} />
+      </Section>
+      <Section id="especificaciones" title="Especificaciones">
+        <Table columns={["Especificación","Detalle"]} rows={[["Capacidad","5,376 Wh LiFePO4"],["Expansión","Hasta 118 kWh"],["Voltajes","120 V + 240/440 V"],["Tiempo de carga","~90 min"],["Control","Pantallas inalámbricas ~30 m"],["Garantía","5 años; vida útil >20 años"]]} />
+      </Section>
+      <Section id="rendimiento" title="¿Qué puedo energizar?">
+        <Table columns={["Equipo","Autonomía"]} rows={[["Refrigerador 2 puertas","~60 h"],["8 focos LED","~12 h"],["Router Wi-Fi","~24 h"],["Microondas","~30 min"],["TV 55\"","~6 h"],["2 ventiladores","~12 h"]]} />
+      </Section>
+      <Section id="comparativa" title="¿Por qué Silosy?">
+        <Table columns={["Aspecto","Silosy","Gasolina"]} rows={[["Combustible","Solar","Combustible constante"],["Ruido","Silencioso",">70 dB"],["Emisiones","Cero","Humo"],["Mantenimiento","Mínimo","Alto"],["Escalabilidad","Modular","Fija"]]} />
+      </Section>
+      <Section id="contacto" title="Contacto" subtitle={`Correo: ${CONTACT_EMAIL} | WhatsApp: ${CONTACT_PHONE}`}>
+        <p className="text-center text-slate-300">Comparte tus necesidades y te asesoramos para dimensionar el sistema ideal.</p>
+      </Section>
+      <footer className="bg-slate-900 py-6 text-center text-sm text-slate-400">© {new Date().getFullYear()} Silosy. Todos los derechos reservados.</footer>
+    </div>
+  )
+}
